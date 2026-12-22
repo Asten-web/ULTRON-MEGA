@@ -21,11 +21,13 @@ CROP = 0.75
 N, SEAM = 48, 12  # frames per loop; the last SEAM frames fade into the first ones
 # widget look -> (orb state, accent, seconds per frame as played, voice level)
 LOOKS = {
-    "idle": ("idle", "#ff281e", 0.14, 0),
-    "hearing": ("listen", "#ff4632", 0.07, 0.35),
-    "thinking": ("normal", "#ff961e", 0.07, 0),
-    "speaking": ("speak", "#ff1e14", 0.07, 0.5),
-    "error": ("error", "#b400c8", 0.14, 0),
+    "idle": ("idle", "#ff7a00", 0.14, 0),
+    "hearing": ("listen", "#ff7a00", 0.07, 0.35),
+    "thinking": ("normal", "#ff7a00", 0.07, 0),
+    "speaking": ("speak", "#ff7a00", 0.07, 0.5),
+    "error": ("error", "#ff7a00", 0.14, 0),
+    "starting": ("idle", "#ff7a00", 0.14, 0),
+    "paused": ("idle", "#ff7a00", 0.14, 0),
 }
 
 JS = """async ([state, accent, dt, voice, n, px]) => {
