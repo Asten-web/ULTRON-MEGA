@@ -181,16 +181,20 @@ def ensure_services() -> None:
     out = open(HOME_DIR / "desktop-services.log", "ab")  # noqa: SIM115 -- lives as long as the children
     if _uses_local_omniroute() and not _port_open(20128):
         omni = Path(os.environ.get("APPDATA", "")) / "npm" / "omniroute.cmd"
-        log.info("Starting OmniRoute")
-        _CHILDREN.append(
-            subprocess.Popen(
-                [str(omni), "--no-open"],  # nosemgrep
-                cwd=Path.home(),
-                stdout=out,
-                stderr=out,
-                creationflags=NOWIN,
+        if omni.exists():
+            log.info("Starting OmniRoute")
+            _CHILDREN.append(
+                subprocess.Popen(
+                    [str(omni), "--no-open"],  # nosemgrep
+                    cwd=Path.home(),
+                    stdout=out,
+                    stderr=out,
+                    creationflags=NOWIN,
+                )
             )
-        )
+        else:
+            log.info("OmniRoute not found; running without it")
+    port = _api_port()
     port = _api_port()
     API = f"http://127.0.0.1:{port}"
     HUD_PORT = _pick_port(5173, _is_hud, "ULTRON_HUD_PORT")
