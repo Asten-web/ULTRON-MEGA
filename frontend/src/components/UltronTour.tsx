@@ -206,9 +206,10 @@ function VoiceSetup({ voice, setVoice }: { voice: Voice; setVoice: (v: Voice) =>
         ))}
       </ol>
       <div className="jv-voice-actions">
-        <button className="jv-reset jv-go" onClick={() => void save()} disabled={next !== -1 || rec !== null}>
+        <button className="jv-reset jv-go" onClick={() => void save()} disabled={ clips.some(c => c === null) || rec !== null }>
           Save as my voice
         </button>
+        <span className="jv-voice-hint">Record all three samples first.</span>
         {enrolled && <button className="jv-reset" onClick={() => void forget()}>Reset my voice</button>}
       </div>
       <p className="jv-voice-status" role="status">{status}</p>

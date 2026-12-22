@@ -131,3 +131,10 @@ learning.db
 minion_logs/
 *.oj-debug.json
 oj-debug.*.json
+
+# Ruflo local secrets and runtime data
+.env.local
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
